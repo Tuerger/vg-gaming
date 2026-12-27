@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07080d">
+  <meta name="description" content="Welkom in de gaming zone van Vincent Greuter! Ontdek mijn favoriete games: Rocket League, Fortnite en Roblox.">
+
+  <title>Vincent Greuter | Gaming Zone</title>
+
+  <!-- Moderne lettertypes (werkt ook zonder internet dankzij systeem-fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Eigen stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ====================================================================
+       NAVIGATIEBALK (met vlaggetjes voor Nederlands, Portugees & Engels)
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="logo" href="#home">
+        <span class="logo-badge" aria-hidden="true">🎮</span>
+        <span>VG<span class="logo-dot">.</span>GAMING</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Hoofdnavigatie">
+          <a href="#home" class="active" data-i18n="nav_home">Home</a>
+          <a href="#games" data-i18n="nav_games">Mijn Games</a>
+          <a href="#over" data-i18n="nav_about">Over mij</a>
+          <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <!-- Taalkiezer met SVG-vlaggetjes (werkt scherp op elk apparaat) -->
+        <div class="lang-switcher" role="group" aria-label="Kies taal / Choose language">
+          <!-- Nederlands -->
+          <button
+            type="button"
+            class="flag-btn active"
+            data-lang="nl"
+            title="Nederlands"
+            aria-label="Nederlands"
+            aria-pressed="true"
+          >
+            <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="5.34" y="0" fill="#AE1C28" />
+              <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
+              <rect width="24" height="5.34" y="10.66" fill="#21468B" />
+            </svg>
+          </button>
+
+          <!-- Portugees (Brazilië) -->
+          <button
+            type="button"
+            class="flag-btn"
+            data-lang="pt"
+            title="Português (Brasil)"
+            aria-label="Português (Brasil)"
+            aria-pressed="false"
+          >
+            <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="16" fill="#009C3B" />
+              <polygon points="12,1.8 21.8,8 12,14.2 2.2,8" fill="#FFDF00" />
+              <circle cx="12" cy="8" r="3.4" fill="#002776" />
+              <path d="M8.8,7.4 Q12,6.2 15.2,8.4" fill="none" stroke="#FFFFFF" stroke-width="0.85" />
+            </svg>
+          </button>
+
+          <!-- Engels -->
+          <button
+            type="button"
+            class="flag-btn"
+            data-lang="en"
+            title="English"
+            aria-label="English"
+            aria-pressed="false"
+          >
+            <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="16" fill="#012169" />
+              <path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" stroke-width="2.8" />
+              <path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.4" />
+              <path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" stroke-width="4.6" />
+              <path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="2.6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ====================================================================
+         HERO SECTIE (Introductie + Foto)
+         ==================================================================== -->
+    <section id="home" class="container hero">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="hero_badge">Welkom in mijn gaming wereld</span>
+        </div>
+
+        <h1 data-i18n-html="hero_title">
+          HEY, IK BEN<br>
+          <span class="accent">VINCENT.</span>
+        </h1>
+
+        <p class="hero-lead" data-i18n-html="hero_lead">
+          Welkom in mijn gaming zone! Ik ben Vincent Greuter en ik hou van gamen.
+          Hier ontdek je mijn drie favoriete games: <strong>Rocket League</strong>,
+          <strong>Fortnite</strong> en <strong>Roblox</strong>.
+        </p>
+
+        <div class="button-group">
+          <a class="btn btn-primary" href="#games" data-i18n="hero_btn_games">Ontdek mijn games ↓</a>
+          <a class="btn btn-secondary" href="#contact" data-i18n="hero_btn_contact">Stuur een bericht ✉️</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>Top 3</strong>
+            <span data-i18n="stat_favs">Favoriete games</span>
+          </div>
+          <div class="stat-item">
+            <strong>PC</strong>
+            <span data-i18n="stat_setup">Mijn gaming setup</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span data-i18n="stat_fun">Zin in actie &amp; fun</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gaming foto van Vincent -->
+      <div class="portrait-card">
+        <img
+          id="portrait-img"
+          src="PXL_20261227_174501298.jpg"
+          alt="Vincent aan het gamen achter zijn computer"
+        >
+        <div class="portrait-overlay">
+          <span class="portrait-title" data-i18n="portrait_title">VINCENT • GAMER</span>
+          <span class="portrait-sub" data-i18n="portrait_sub">Klaar om te spelen ⚡</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FAVORIETE GAMES SECTIE
+         ==================================================================== -->
+    <section id="games" class="container section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow" data-i18n="games_eyebrow">Mijn top 3</div>
+          <h2 data-i18n-html="games_title">FAVORIETE <span class="accent">GAMES</span></h2>
+          <p class="section-intro" data-i18n="games_intro">
+            Dit zijn de games waar ik graag tijd in steek. Welke speel jij ook?
+          </p>
+        </div>
+
+        <button id="random-game-btn" class="btn btn-secondary" type="button" data-i18n="random_btn">
+          🎲 Kies een game voor nu
+        </button>
+      </div>
+
+      <!-- Balk waar een willekeurige game-tip verschijnt -->
+      <div id="picker-banner" class="picker-banner" role="status" aria-live="polite">
+        <span id="picker-text"></span>
+      </div>
+
+      <!-- De 3 game-kaarten -->
+      <div class="game-grid">
+
+        <!-- Kaart 1: Rocket League -->
+        <article class="game-card" data-game="rocket-league">
+          <div class="game-banner banner-rocket">
+            <span class="game-rank" data-i18n="rl_rank">#1 Favoriet</span>
+            <div class="game-logo-title">🚗 ROCKET<br>LEAGUE</div>
+          </div>
+
+          <div class="game-body">
+            <div class="game-tags">
+              <span class="tag-chip" data-i18n="rl_tag1">Auto-voetbal</span>
+              <span class="tag-chip" data-i18n="rl_tag2">Teamwork</span>
+            </div>
+
+            <h3>Rocket League</h3>
+            <p data-i18n="rl_desc">
+              Voetbal, maar dan met razendsnelle auto's! Goals maken, door de lucht
+              vliegen en slim samenwerken met je team.
+            </p>
+
+            <div class="game-links-row">
+              <a
+                class="download-btn rl-download-link"
+                href="https://store.epicgames.com/nl/p/rocket-league"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="rl_download"
+              >
+                ⬇ Download (Epic)
+              </a>
+              <a
+                class="site-btn"
+                href="https://www.rocketleague.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="website_btn"
+              >
+                🌐 Website ↗
+              </a>
+            </div>
+
+            <div class="game-actions">
+              <span class="free-badge" data-i18n="free_to_play">Gratis te spelen</span>
+              <button class="vote-btn" type="button" data-vote="rocket-league" aria-pressed="false">
+                👍 Speel ik ook?
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kaart 2: Fortnite -->
+        <article class="game-card" data-game="fortnite">
+          <div class="game-banner banner-fortnite">
+            <span class="game-rank" data-i18n="fn_rank">#2 Favoriet</span>
+            <div class="game-logo-title">⚡ FORTNITE</div>
+          </div>
+
+          <div class="game-body">
+            <div class="game-tags">
+              <span class="tag-chip" data-i18n="fn_tag1">Battle Royale</span>
+              <span class="tag-chip" data-i18n="fn_tag2">Actie</span>
+            </div>
+
+            <h3>Fortnite</h3>
+            <p data-i18n="fn_desc">
+              Actie, spanning en elke match weer een nieuw avontuur op het eiland.
+              Tijd om te strijden voor een Victory Royale!
+            </p>
+
+            <div class="game-links-row">
+              <a
+                class="download-btn"
+                href="https://www.fortnite.com/download"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="fn_download"
+              >
+                ⬇ Download game
+              </a>
+              <a
+                class="site-btn"
+                href="https://www.fortnite.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="website_btn"
+              >
+                🌐 Website ↗
+              </a>
+            </div>
+
+            <div class="game-actions">
+              <span class="free-badge" data-i18n="free_to_play">Gratis te spelen</span>
+              <button class="vote-btn" type="button" data-vote="fortnite" aria-pressed="false">
+                👍 Speel ik ook?
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kaart 3: Roblox -->
+        <article class="game-card" data-game="roblox">
+          <div class="game-banner banner-roblox">
+            <span class="game-rank" data-i18n="rb_rank">#3 Favoriet</span>
+            <div class="game-logo-title">🧱 ROBLOX</div>
+          </div>
+
+          <div class="game-body">
+            <div class="game-tags">
+              <span class="tag-chip" data-i18n="rb_tag1">Avontuur</span>
+              <span class="tag-chip" data-i18n="rb_tag2">Creatief</span>
+            </div>
+
+            <h3>Roblox</h3>
+            <p data-i18n="rb_desc">
+              Ontelbaar veel werelden en mini-games om te ontdekken, samen met
+              vrienden te spelen en zelf te bouwen.
+            </p>
+
+            <div class="game-links-row">
+              <a
+                class="download-btn"
+                href="https://www.roblox.com/download"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="rb_download"
+              >
+                ⬇ Download Roblox
+              </a>
+              <a
+                class="site-btn"
+                href="https://www.roblox.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="website_btn"
+              >
+                🌐 Website ↗
+              </a>
+            </div>
+
+            <div class="game-actions">
+              <span class="free-badge" data-i18n="free_to_play">Gratis te spelen</span>
+              <button class="vote-btn" type="button" data-vote="roblox" aria-pressed="false">
+                👍 Speel ik ook?
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         OVER MIJ SECTIE (Inclusief Game Tips van Vincent)
+         ==================================================================== -->
+    <section id="over" class="section about-section">
+      <div class="container about-grid">
+        <div class="about-text">
+          <div class="eyebrow" data-i18n="about_eyebrow">Leer mij kennen</div>
+          <h2 data-i18n-html="about_title">OVER <span class="accent">MIJ</span></h2>
+          <p data-i18n-html="about_p1">
+            Hoi! Ik ben <strong>Vincent Greuter</strong>. Gamen is een van mijn
+            favoriete bezigheden. Of ik nu een doelpunt scoor in Rocket League,
+            een potje Fortnite speel of nieuwe avonturen beleef in Roblox: ik heb
+            altijd zin in een nieuwe uitdaging!
+          </p>
+          <p data-i18n="about_p2">
+            Het leukste aan gamen vind ik de afwisseling tussen snelle actie,
+            samenwerken en steeds nieuwe werelden ontdekken achter mijn PC.
+          </p>
+        </div>
+
+        <!-- Vier korte blokjes over Vincents speelstijl -->
+        <div class="highlight-grid">
+          <div class="highlight-box">
+            <div class="highlight-icon" aria-hidden="true">⚽</div>
+            <h3 data-i18n="hl1_title">Goals &amp; Stunts</h3>
+            <p data-i18n="hl1_desc">Met volle boost over het veld racen voor de winnende treffer.</p>
+          </div>
+
+          <div class="highlight-box">
+            <div class="highlight-icon" aria-hidden="true">🏆</div>
+            <h3 data-i18n="hl2_title">Victory Royale</h3>
+            <p data-i18n="hl2_desc">Slim spelen, snel reageren en tot het laatste moment scherp blijven.</p>
+          </div>
+
+          <div class="highlight-box">
+            <div class="highlight-icon" aria-hidden="true">🌍</div>
+            <h3 data-i18n="hl3_title">Nieuwe Werelden</h3>
+            <p data-i18n="hl3_desc">Altijd op zoek naar leuke games, challenges en creatieve maps.</p>
+          </div>
+
+          <div class="highlight-box">
+            <div class="highlight-icon" aria-hidden="true">🖥️</div>
+            <h3 data-i18n="hl4_title">PC Gaming</h3>
+            <p data-i18n="hl4_desc">Achter mijn eigen scherm en toetsenbord klaar voor de volgende match.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Tips van Vincent -->
+      <div class="container tips-wrapper">
+        <div class="tips-header">
+          <h3 data-i18n-html="tips_title">🎮 Game Tips van <span class="accent">Vincent</span></h3>
+          <p data-i18n="tips_intro">
+            Welkom op mijn website! Hier deel ik mijn beste tips voor Rocket League,
+            Fortnite en Roblox!
+          </p>
+        </div>
+
+        <div class="tips-grid">
+          <!-- Tip 1: Rocket League -->
+          <article class="tip-card tip-rocket">
+            <h4>🚗⚽ Rocket League</h4>
+            <p data-i18n="tip_rl_desc">
+              Rocket League is voetbal, maar dan met supersnelle auto's! Je kunt
+              racen, springen en geweldige goals maken.
+            </p>
+            <div class="tip-callout" data-i18n-html="tip_rl_callout">
+              💡 <strong>Mijn tip:</strong> Oefen met vliegen en probeer de bal goed
+              te raken. Zo word je steeds beter!
+            </div>
+            <div class="tip-links">
+              <a
+                class="rl-download-link"
+                href="https://store.epicgames.com/nl/p/rocket-league"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="tip_download"
+              >⬇ Download</a>
+              <a
+                href="https://www.rocketleague.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="tip_site"
+              >🌐 Officiële site ↗</a>
+            </div>
+          </article>
+
+          <!-- Tip 2: Fortnite -->
+          <article class="tip-card tip-fortnite">
+            <h4>🔫🏆 Fortnite</h4>
+            <p data-i18n="tip_fn_desc">
+              Fortnite is een spannend spel waarin je tegen andere spelers strijdt
+              om als laatste over te blijven.
+            </p>
+            <div class="tip-callout" data-i18n-html="tip_fn_callout">
+              💡 <strong>Mijn tip:</strong> Blijf bewegen, verzamel goede wapens en
+              zoek dekking. Zo maak je meer kans op een Victory Royale!
+            </div>
+            <div class="tip-links">
+              <a
+                href="https://www.fortnite.com/download"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="tip_download"
+              >⬇ Download</a>
+              <a
+                href="https://www.fortnite.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="tip_site"
+              >🌐 Officiële site ↗</a>
+            </div>
+          </article>
+
+          <!-- Tip 3: Roblox -->
+          <article class="tip-card tip-roblox">
+            <h4>🌍🎮 Roblox</h4>
+            <p data-i18n="tip_rb_desc">
+              In Roblox kun je duizenden verschillende games spelen, van spannende
+              avonturen tot obby's en races!
+            </p>
+            <div class="tip-callout" data-i18n-html="tip_rb_callout">
+              💡 <strong>Mijn tip:</strong> Probeer verschillende games uit en speel
+              samen met vrienden. Zo ontdek je de leukste spellen!
+            </div>
+            <div class="tip-links">
+              <a
+                href="https://www.roblox.com/download"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="tip_download"
+              >⬇ Download</a>
+              <a
+                href="https://www.roblox.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="tip_site"
+              >🌐 Officiële site ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Afsluiting van de tips -->
+        <div class="tips-outro">
+          <div>
+            <h4 data-i18n="tips_outro_title">🔥 Veel gameplezier!</h4>
+            <p data-i18n="tips_outro_desc">
+              Dit waren mijn tips! Blijf oefenen, ontdek nieuwe trucs en word een
+              echte pro!
+            </p>
+          </div>
+          <span class="tips-signature" data-i18n="tips_signature">Groetjes, Vincent 🎮</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT SECTIE (Formspree formulier voor Netlify)
+         ==================================================================== -->
+    <section id="contact" class="container section">
+      <div class="contact-grid">
+
+        <!-- Linkerkant: Uitleg -->
+        <div class="contact-info">
+          <div class="eyebrow" data-i18n="contact_eyebrow">Laat iets horen</div>
+          <h2 data-i18n-html="contact_title">STUUR EEN <span class="accent">BERICHTJE</span></h2>
+          <p data-i18n="contact_intro">
+            Heb je zelf een goede game-tip, wil je laten weten welke game jij speelt,
+            of gewoon even hoi zeggen? Laat hier een berichtje voor mij achter!
+          </p>
+        </div>
+
+        <!-- Rechterkant: Formspree Contactformulier -->
+        <form
+          id="contact-form"
+          class="contact-form"
+          action="https://formspree.io/f/mjyrjqow"
+          method="POST"
+        >
+          <!-- Verborgen anti-spam veld voor Formspree -->
+          <input type="text" name="_gotcha" class="honeypot-field" tabindex="-1" autocomplete="off">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name" data-i18n="form_name_label">Jouw naam</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="Bijv. Sem"
+                data-i18n-placeholder="form_name_placeholder"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="email" data-i18n="form_email_label">Jouw e-mailadres</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="naam@voorbeeld.nl"
+                data-i18n-placeholder="form_email_placeholder"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="favorite-game" data-i18n="form_game_label">Welke game speel jij het liefst?</label>
+            <select id="favorite-game" name="favorite_game">
+              <option value="Rocket League">🚗 Rocket League</option>
+              <option value="Fortnite">⚡ Fortnite</option>
+              <option value="Roblox">🧱 Roblox</option>
+              <option value="Andere game" data-i18n="form_game_other">🎮 Een andere game</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message" data-i18n="form_msg_label">Jouw berichtje</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Schrijf hier je bericht of game-tip..."
+              data-i18n-placeholder="form_msg_placeholder"
+            ></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary form-submit">
+            <span data-i18n="form_submit">🚀 Verstuur bericht</span>
+          </button>
+
+          <!-- Melding na verzenden (succes of fout) -->
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       FOOTER (Voettekst)
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">© 2026 Vincent Greuter • Gemaakt voor gamers 🎮</span>
+      <a class="back-to-top" href="#home" data-i18n="footer_top">Terug naar boven ↑</a>
+    </div>
+  </footer>
+
+  <!-- Eigen JavaScript voor talen & interactie -->
+  <script src="script.js"></script>
+</body>
+</html>
