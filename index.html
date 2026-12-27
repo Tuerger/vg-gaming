@@ -6,6 +6,16 @@
   <meta name="theme-color" content="#07080d">
   <meta name="description" content="Welkom in de gaming zone van Vincent Greuter! Ontdek mijn favoriete games: Rocket League, Fortnite en Roblox.">
 
+  <!-- PWA & App-iconen (zelfde icoon als in de header) -->
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VG.GAMING">
+
   <title>Vincent Greuter | Gaming Zone</title>
 
   <!-- Moderne lettertypes (werkt ook zonder internet dankzij systeem-fallbacks) -->
@@ -24,7 +34,7 @@
   <header class="site-header">
     <div class="container navbar">
       <a class="logo" href="#home">
-        <span class="logo-badge" aria-hidden="true">🎮</span>
+        <img class="logo-icon" src="icons/icon.svg" width="34" height="34" alt="">
         <span>VG<span class="logo-dot">.</span>GAMING</span>
       </a>
 
@@ -119,6 +129,9 @@
         <div class="button-group">
           <a class="btn btn-primary" href="#games" data-i18n="hero_btn_games">Ontdek mijn games ↓</a>
           <a class="btn btn-secondary" href="#contact" data-i18n="hero_btn_contact">Stuur een bericht ✉️</a>
+          <button type="button" id="install-app-btn" class="btn btn-secondary install-btn" data-i18n="install_app_btn">
+            📲 Installeer App
+          </button>
         </div>
 
         <div class="hero-stats">
@@ -386,85 +399,136 @@
         </div>
 
         <div class="tips-grid">
-          <!-- Tip 1: Rocket League -->
+          <!-- Tip 1: Rocket League (met video-tutorial) -->
           <article class="tip-card tip-rocket">
-            <h4>🚗⚽ Rocket League</h4>
-            <p data-i18n="tip_rl_desc">
-              Rocket League is voetbal, maar dan met supersnelle auto's! Je kunt
-              racen, springen en geweldige goals maken.
-            </p>
-            <div class="tip-callout" data-i18n-html="tip_rl_callout">
-              💡 <strong>Mijn tip:</strong> Oefen met vliegen en probeer de bal goed
-              te raken. Zo word je steeds beter!
-            </div>
-            <div class="tip-links">
-              <a
-                class="rl-download-link"
-                href="https://store.epicgames.com/nl/p/rocket-league"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="tip_download"
-              >⬇ Download</a>
-              <a
-                href="https://www.rocketleague.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="tip_site"
-              >🌐 Officiële site ↗</a>
+            <button
+              type="button"
+              class="tip-video"
+              data-video-id="R3k9O-k_XC0"
+              aria-label="Speel Rocket League tutorial video af"
+            >
+              <img
+                src="https://i.ytimg.com/vi/R3k9O-k_XC0/hqdefault.jpg"
+                alt="Rocket League Aerial Tutorial video preview"
+                loading="lazy"
+              >
+              <span class="video-badge" data-i18n="vid_rl_badge">🎬 Video: Leren vliegen</span>
+              <span class="play-button" aria-hidden="true">▶</span>
+            </button>
+
+            <div class="tip-card-body">
+              <h4>🚗⚽ Rocket League</h4>
+              <p data-i18n="tip_rl_desc">
+                Rocket League is voetbal, maar dan met supersnelle auto's! Je kunt
+                racen, springen en geweldige goals maken.
+              </p>
+              <div class="tip-callout" data-i18n-html="tip_rl_callout">
+                💡 <strong>Mijn tip:</strong> Oefen met vliegen en probeer de bal goed
+                te raken. Zo word je steeds beter!
+              </div>
+              <div class="tip-links">
+                <a
+                  class="rl-download-link"
+                  href="https://store.epicgames.com/nl/p/rocket-league"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="tip_download"
+                >⬇ Download</a>
+                <a
+                  href="https://www.rocketleague.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="tip_site"
+                >🌐 Officiële site ↗</a>
+              </div>
             </div>
           </article>
 
-          <!-- Tip 2: Fortnite -->
+          <!-- Tip 2: Fortnite (met video-tutorial) -->
           <article class="tip-card tip-fortnite">
-            <h4>🔫🏆 Fortnite</h4>
-            <p data-i18n="tip_fn_desc">
-              Fortnite is een spannend spel waarin je tegen andere spelers strijdt
-              om als laatste over te blijven.
-            </p>
-            <div class="tip-callout" data-i18n-html="tip_fn_callout">
-              💡 <strong>Mijn tip:</strong> Blijf bewegen, verzamel goede wapens en
-              zoek dekking. Zo maak je meer kans op een Victory Royale!
-            </div>
-            <div class="tip-links">
-              <a
-                href="https://www.fortnite.com/download"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="tip_download"
-              >⬇ Download</a>
-              <a
-                href="https://www.fortnite.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="tip_site"
-              >🌐 Officiële site ↗</a>
+            <button
+              type="button"
+              class="tip-video"
+              data-video-id="F5-HeGYHcEU"
+              aria-label="Speel Fortnite tips video af"
+            >
+              <img
+                src="https://i.ytimg.com/vi/F5-HeGYHcEU/hqdefault.jpg"
+                alt="Fortnite Pro Tricks video preview"
+                loading="lazy"
+              >
+              <span class="video-badge" data-i18n="vid_fn_badge">🎬 Video: Pro Fight Tips</span>
+              <span class="play-button" aria-hidden="true">▶</span>
+            </button>
+
+            <div class="tip-card-body">
+              <h4>🔫🏆 Fortnite</h4>
+              <p data-i18n="tip_fn_desc">
+                Fortnite is een spannend spel waarin je tegen andere spelers strijdt
+                om als laatste over te blijven.
+              </p>
+              <div class="tip-callout" data-i18n-html="tip_fn_callout">
+                💡 <strong>Mijn tip:</strong> Blijf bewegen, verzamel goede wapens en
+                zoek dekking. Zo maak je meer kans op een Victory Royale!
+              </div>
+              <div class="tip-links">
+                <a
+                  href="https://www.fortnite.com/download"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="tip_download"
+                >⬇ Download</a>
+                <a
+                  href="https://www.fortnite.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="tip_site"
+                >🌐 Officiële site ↗</a>
+              </div>
             </div>
           </article>
 
-          <!-- Tip 3: Roblox -->
+          <!-- Tip 3: Roblox (met video-tutorial) -->
           <article class="tip-card tip-roblox">
-            <h4>🌍🎮 Roblox</h4>
-            <p data-i18n="tip_rb_desc">
-              In Roblox kun je duizenden verschillende games spelen, van spannende
-              avonturen tot obby's en races!
-            </p>
-            <div class="tip-callout" data-i18n-html="tip_rb_callout">
-              💡 <strong>Mijn tip:</strong> Probeer verschillende games uit en speel
-              samen met vrienden. Zo ontdek je de leukste spellen!
-            </div>
-            <div class="tip-links">
-              <a
-                href="https://www.roblox.com/download"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="tip_download"
-              >⬇ Download</a>
-              <a
-                href="https://www.roblox.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="tip_site"
-              >🌐 Officiële site ↗</a>
+            <button
+              type="button"
+              class="tip-video"
+              data-video-id="Rt4w-NXPbjc"
+              aria-label="Speel Roblox Obby tips video af"
+            >
+              <img
+                src="https://i.ytimg.com/vi/Rt4w-NXPbjc/hqdefault.jpg"
+                alt="Roblox Obby Tips & Tricks video preview"
+                loading="lazy"
+              >
+              <span class="video-badge" data-i18n="vid_rb_badge">🎬 Video: Obby Tricks</span>
+              <span class="play-button" aria-hidden="true">▶</span>
+            </button>
+
+            <div class="tip-card-body">
+              <h4>🌍🎮 Roblox</h4>
+              <p data-i18n="tip_rb_desc">
+                In Roblox kun je duizenden verschillende games spelen, van spannende
+                avonturen tot obby's en races!
+              </p>
+              <div class="tip-callout" data-i18n-html="tip_rb_callout">
+                💡 <strong>Mijn tip:</strong> Probeer verschillende games uit en speel
+                samen met vrienden. Zo ontdek je de leukste spellen!
+              </div>
+              <div class="tip-links">
+                <a
+                  href="https://www.roblox.com/download"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="tip_download"
+                >⬇ Download</a>
+                <a
+                  href="https://www.roblox.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="tip_site"
+                >🌐 Officiële site ↗</a>
+              </div>
             </div>
           </article>
         </div>

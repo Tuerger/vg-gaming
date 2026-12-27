@@ -28,6 +28,7 @@ const vertalingen = {
       "Welkom in mijn gaming zone! Ik ben Vincent Greuter en ik hou van gamen. Hier ontdek je mijn drie favoriete games: <strong>Rocket League</strong>, <strong>Fortnite</strong> en <strong>Roblox</strong>.",
     hero_btn_games: "Ontdek mijn games ↓",
     hero_btn_contact: "Stuur een bericht ✉️",
+    install_app_btn: "📲 Installeer App",
     stat_favs: "Favoriete games",
     stat_setup: "Mijn gaming setup",
     stat_fun: "Zin in actie & fun",
@@ -99,6 +100,9 @@ const vertalingen = {
       "💡 <strong>Mijn tip:</strong> Probeer verschillende games uit en speel samen met vrienden. Zo ontdek je de leukste spellen!",
     tip_download: "⬇ Download",
     tip_site: "🌐 Officiële site ↗",
+    vid_rl_badge: "🎬 Video: Leren vliegen",
+    vid_fn_badge: "🎬 Video: Pro Fight Tips",
+    vid_rb_badge: "🎬 Video: Obby Tricks",
 
     tips_outro_title: "🔥 Veel gameplezier!",
     tips_outro_desc:
@@ -152,6 +156,7 @@ const vertalingen = {
       "Bem-vindo à minha zona gamer! Eu sou Vincent Greuter e adoro jogar videogame. Aqui você vai conhecer os meus três jogos favoritos: <strong>Rocket League</strong>, <strong>Fortnite</strong> e <strong>Roblox</strong>.",
     hero_btn_games: "Conheça meus jogos ↓",
     hero_btn_contact: "Enviar mensagem ✉️",
+    install_app_btn: "📲 Instalar App",
     stat_favs: "Jogos favoritos",
     stat_setup: "Meu setup gamer",
     stat_fun: "Ação e diversão",
@@ -223,6 +228,9 @@ const vertalingen = {
       "💡 <strong>Minha dica:</strong> Experimente vários jogos diferentes e jogue junto com seus amigos. Assim você descobre os jogos mais legais!",
     tip_download: "⬇ Baixar",
     tip_site: "🌐 Site oficial ↗",
+    vid_rl_badge: "🎬 Vídeo: Aprender a voar",
+    vid_fn_badge: "🎬 Vídeo: Dicas de combate",
+    vid_rb_badge: "🎬 Vídeo: Truques de Obby",
 
     tips_outro_title: "🔥 Bom divertimento!",
     tips_outro_desc:
@@ -276,6 +284,7 @@ const vertalingen = {
       "Welcome to my gaming zone! I'm Vincent Greuter and I love gaming. Here you can check out my top three favorite games: <strong>Rocket League</strong>, <strong>Fortnite</strong>, and <strong>Roblox</strong>.",
     hero_btn_games: "Explore my games ↓",
     hero_btn_contact: "Send a message ✉️",
+    install_app_btn: "📲 Install App",
     stat_favs: "Favorite games",
     stat_setup: "My gaming setup",
     stat_fun: "Ready for action & fun",
@@ -347,6 +356,9 @@ const vertalingen = {
       "💡 <strong>My tip:</strong> Try out lots of different games and play together with friends. That's how you discover the best ones!",
     tip_download: "⬇ Download",
     tip_site: "🌐 Official site ↗",
+    vid_rl_badge: "🎬 Video: Learn to Aerial",
+    vid_fn_badge: "🎬 Video: Pro Fight Tips",
+    vid_rb_badge: "🎬 Video: Obby Tricks",
 
     tips_outro_title: "🔥 Have fun gaming!",
     tips_outro_desc:
@@ -634,5 +646,97 @@ if (contactForm) {
       submitBtn.disabled = false;
       submitBtn.innerHTML = `<span data-i18n="form_submit">${woorden.form_submit}</span>`;
     }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   8. Progressive Web App (Installable website & Service Worker)
+   -------------------------------------------------------------------------- */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // Service Worker werkt zodra de site via HTTPS (zoals Netlify) of localhost draait
+    });
+  });
+}
+
+let installPromptEvent = null;
+const installAppBtn = document.getElementById("install-app-btn");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  // Bewaar het installatie-event zodat onze eigen knop het venster kan openen
+  event.preventDefault();
+  installPromptEvent = event;
+
+  if (installAppBtn) {
+    installAppBtn.classList.add("available");
+  }
+});
+
+if (installAppBtn) {
+  installAppBtn.addEventListener("click", async () => {
+    if (!installPromptEvent) return;
+
+    installPromptEvent.prompt();
+    await installPromptEvent.userChoice;
+
+    installPromptEvent = null;
+    installAppBtn.classList.remove("available");
+  });
+}
+
+window.addEventListener("appinstalled", () => {
+  installPromptEvent = null;
+  if (installAppBtn) {
+    installAppBtn.classList.remove("available");
+  }
+});
+
+/* --------------------------------------------------------------------------
+   9. Interactieve Video-spelers bij Game Tips & Scroll-animaties
+   -------------------------------------------------------------------------- */
+const videoButtons = document.querySelectorAll(".tip-video");
+
+videoButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const videoId = btn.dataset.videoId;
+    if (!videoId) return;
+
+    const frameWrapper = document.createElement("div");
+    frameWrapper.className = "tip-video-frame";
+
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+    iframe.title = "YouTube gaming tutorial";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+
+    frameWrapper.appendChild(iframe);
+    btn.replaceWith(frameWrapper);
+  });
+});
+
+// Laat kaarten vloeiend in beeld schuiven tijdens het scrollen
+const revealItems = document.querySelectorAll(
+  ".game-card, .highlight-box, .tip-card, .tips-outro, .contact-form"
+);
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  revealItems.forEach((item) => {
+    item.classList.add("reveal-on-scroll");
+    revealObserver.observe(item);
   });
 }
