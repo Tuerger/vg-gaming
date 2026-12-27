@@ -4,7 +4,7 @@
    en ook offline blijft werken.
    ========================================================================== */
 
-const CACHE_NAME = "vg-gaming-v2";
+const CACHE_NAME = "vg-gaming-v3";
 
 // Bestanden die bij installatie in de cache worden bewaard
 const APP_ASSETS = [

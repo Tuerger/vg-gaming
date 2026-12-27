@@ -128,7 +128,7 @@ section[id] {
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .nav-links {
@@ -152,47 +152,152 @@ section[id] {
   background: rgba(139, 110, 255, 0.14);
 }
 
-/* Taalkiezer met vlaggetjes in het hoofdmenu */
-.lang-switcher {
+/* Taalkiezer als dropdown-menu met vlaggetjes */
+.lang-dropdown {
+  position: relative;
+}
+
+.lang-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px;
-  border-radius: 12px;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-}
-
-.flag-btn {
-  display: grid;
-  place-items: center;
-  padding: 5px 7px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
-  opacity: 0.68;
-  transition: opacity var(--transition), transform var(--transition), background var(--transition), border-color var(--transition);
+  transition: border-color var(--transition), background var(--transition);
 }
 
-.flag-btn:hover {
-  opacity: 1;
-  transform: translateY(-1px);
-}
-
-.flag-btn.active {
-  opacity: 1;
-  background: rgba(139, 110, 255, 0.22);
+.lang-trigger:hover,
+.lang-dropdown.open .lang-trigger {
   border-color: var(--accent);
-  box-shadow: 0 0 12px rgba(139, 110, 255, 0.28);
+  background: var(--bg-card-hover);
+}
+
+.current-flag {
+  display: inline-flex;
+  align-items: center;
+}
+
+.dropdown-chevron {
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.lang-dropdown.open .dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 70;
+  min-width: 176px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #121523;
+  border: 1px solid var(--border-highlight);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.lang-dropdown.open .lang-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.lang-option:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+}
+
+.lang-option.active {
+  background: rgba(139, 110, 255, 0.2);
+  color: #ffffff;
 }
 
 .flag-icon {
-  width: 24px;
-  height: 16px;
+  width: 22px;
+  height: 15px;
   border-radius: 3px;
   display: block;
+  flex-shrink: 0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Hamburgerknop (standaard verborgen op desktop, zichtbaar op mobiel) */
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 11px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.hamburger-btn:hover,
+.hamburger-btn.open {
+  border-color: var(--accent);
+  background: var(--bg-card-hover);
+}
+
+.hamburger-bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text-main);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+/* Animatie van 3 streepjes naar een kruisje (✕) */
+.hamburger-btn.open .hamburger-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-btn.open .hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-btn.open .hamburger-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* --------------------------------------------------------------------------
@@ -1160,9 +1265,9 @@ section[id] {
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 768px) {
   section[id] {
-    scroll-margin-top: 124px;
+    scroll-margin-top: 84px;
   }
 
   .container {
@@ -1170,43 +1275,51 @@ section[id] {
   }
 
   .navbar {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 10px 0;
-    gap: 8px;
-    min-height: auto;
+    position: relative;
+    min-height: 66px;
+    gap: 10px;
   }
 
   .logo {
-    justify-content: center;
-    font-size: 19px;
+    font-size: 18px;
   }
 
-  .nav-right {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
+  /* Toon de hamburgerknop op mobiel */
+  .hamburger-btn {
+    display: inline-flex;
   }
 
+  /* Uitklapbaar mobiel hamburgermenu onder de header */
   .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: -16px;
+    right: -16px;
+    z-index: 60;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 14px 16px 18px;
+    background: rgba(11, 13, 22, 0.97);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 
   .nav-links a {
-    padding: 6px 9px;
-    font-size: 13px;
-  }
-
-  .flag-btn {
-    padding: 6px 7px;
-  }
-
-  .flag-icon {
-    width: 22px;
-    height: 15px;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 10px;
   }
 
   .hero h1 {
@@ -1278,8 +1391,8 @@ section[id] {
 
 /* Extra smalle telefoons (bijv. 320px - 380px breed) */
 @media (max-width: 380px) {
-  .nav-right {
-    justify-content: center;
+  .current-lang-code {
+    display: none;
   }
 
   .game-links-row {

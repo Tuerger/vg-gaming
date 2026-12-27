@@ -29,7 +29,7 @@
 <body>
 
   <!-- ====================================================================
-       NAVIGATIEBALK (met vlaggetjes voor Nederlands, Portugees & Engels)
+       NAVIGATIEBALK (met taal-dropdown & mobiel hamburgermenu)
        ==================================================================== -->
   <header class="site-header">
     <div class="container navbar">
@@ -39,66 +39,84 @@
       </a>
 
       <div class="nav-right">
-        <nav class="nav-links" aria-label="Hoofdnavigatie">
+        <!-- Menu-keuzes (op mobiel uitklapbaar via de hamburgerknop) -->
+        <nav id="mobile-menu" class="nav-links" aria-label="Hoofdnavigatie">
           <a href="#home" class="active" data-i18n="nav_home">Home</a>
           <a href="#games" data-i18n="nav_games">Mijn Games</a>
           <a href="#over" data-i18n="nav_about">Over mij</a>
           <a href="#contact" data-i18n="nav_contact">Contact</a>
         </nav>
 
-        <!-- Taalkiezer met SVG-vlaggetjes (werkt scherp op elk apparaat) -->
-        <div class="lang-switcher" role="group" aria-label="Kies taal / Choose language">
-          <!-- Nederlands -->
+        <!-- Taalkeuze in een dropdown-menu met SVG-vlaggetjes -->
+        <div class="lang-dropdown" id="lang-dropdown">
           <button
             type="button"
-            class="flag-btn active"
-            data-lang="nl"
-            title="Nederlands"
-            aria-label="Nederlands"
-            aria-pressed="true"
+            class="lang-trigger"
+            id="lang-trigger"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Kies taal / Choose language"
           >
-            <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
-              <rect width="24" height="5.34" y="0" fill="#AE1C28" />
-              <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
-              <rect width="24" height="5.34" y="10.66" fill="#21468B" />
-            </svg>
+            <span class="current-flag" id="current-flag" aria-hidden="true">
+              <svg class="flag-icon" viewBox="0 0 24 16">
+                <rect width="24" height="5.34" y="0" fill="#AE1C28" />
+                <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
+                <rect width="24" height="5.34" y="10.66" fill="#21468B" />
+              </svg>
+            </span>
+            <span class="current-lang-code" id="current-lang-code">NL</span>
+            <span class="dropdown-chevron" aria-hidden="true">▾</span>
           </button>
 
-          <!-- Portugees (Brazilië) -->
-          <button
-            type="button"
-            class="flag-btn"
-            data-lang="pt"
-            title="Português (Brasil)"
-            aria-label="Português (Brasil)"
-            aria-pressed="false"
-          >
-            <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
-              <rect width="24" height="16" fill="#009C3B" />
-              <polygon points="12,1.8 21.8,8 12,14.2 2.2,8" fill="#FFDF00" />
-              <circle cx="12" cy="8" r="3.4" fill="#002776" />
-              <path d="M8.8,7.4 Q12,6.2 15.2,8.4" fill="none" stroke="#FFFFFF" stroke-width="0.85" />
-            </svg>
-          </button>
+          <div class="lang-menu" id="lang-menu" role="menu">
+            <!-- Nederlands -->
+            <button type="button" class="lang-option active" data-lang="nl" data-code="NL" role="menuitem">
+              <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="5.34" y="0" fill="#AE1C28" />
+                <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
+                <rect width="24" height="5.34" y="10.66" fill="#21468B" />
+              </svg>
+              <span>Nederlands</span>
+            </button>
 
-          <!-- Engels -->
-          <button
-            type="button"
-            class="flag-btn"
-            data-lang="en"
-            title="English"
-            aria-label="English"
-            aria-pressed="false"
-          >
-            <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
-              <rect width="24" height="16" fill="#012169" />
-              <path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" stroke-width="2.8" />
-              <path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.4" />
-              <path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" stroke-width="4.6" />
-              <path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="2.6" />
-            </svg>
-          </button>
+            <!-- Portugees (Brazilië) -->
+            <button type="button" class="lang-option" data-lang="pt" data-code="PT" role="menuitem">
+              <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" fill="#009C3B" />
+                <polygon points="12,1.8 21.8,8 12,14.2 2.2,8" fill="#FFDF00" />
+                <circle cx="12" cy="8" r="3.4" fill="#002776" />
+                <path d="M8.8,7.4 Q12,6.2 15.2,8.4" fill="none" stroke="#FFFFFF" stroke-width="0.85" />
+              </svg>
+              <span>Português (BR)</span>
+            </button>
+
+            <!-- Engels -->
+            <button type="button" class="lang-option" data-lang="en" data-code="EN" role="menuitem">
+              <svg class="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" fill="#012169" />
+                <path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" stroke-width="2.8" />
+                <path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.4" />
+                <path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" stroke-width="4.6" />
+                <path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="2.6" />
+              </svg>
+              <span>English</span>
+            </button>
+          </div>
         </div>
+
+        <!-- Hamburgerknop voor mobiele telefoons -->
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-btn"
+          aria-label="Menu openen of sluiten"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
       </div>
     </div>
   </header>

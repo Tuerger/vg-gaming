@@ -396,12 +396,20 @@ const vertalingen = {
 };
 
 /* --------------------------------------------------------------------------
-   2. Taal wisselen met de vlaggetjes in het hoofdmenu
+   2. Taal-dropdown & Mobiel Hamburgermenu
    -------------------------------------------------------------------------- */
 const LANG_STORAGE_KEY = "vg_gaming_language";
 const VOTE_STORAGE_KEY = "vg_gaming_chosen_games";
 
-const flagButtons = document.querySelectorAll(".flag-btn");
+const langDropdown = document.getElementById("lang-dropdown");
+const langTrigger = document.getElementById("lang-trigger");
+const langOptions = document.querySelectorAll(".lang-option");
+const currentFlag = document.getElementById("current-flag");
+const currentLangCode = document.getElementById("current-lang-code");
+
+const hamburgerBtn = document.getElementById("hamburger-btn");
+const mobileMenu = document.getElementById("mobile-menu");
+
 const voteButtons = document.querySelectorAll(".vote-btn");
 const portraitImg = document.getElementById("portrait-img");
 const rlDownloadLinks = document.querySelectorAll(".rl-download-link");
@@ -413,6 +421,70 @@ if (!vertalingen[huidigeTaal]) {
 
 let laatstGekozenRandomGame = null;
 let gekozenGames = laadOpgeslagenLijst(VOTE_STORAGE_KEY);
+
+// Hulpfuncties om dropdown en hamburgermenu netjes te openen/sluiten
+function sluitTaalDropdown() {
+  if (!langDropdown || !langTrigger) return;
+  langDropdown.classList.remove("open");
+  langTrigger.setAttribute("aria-expanded", "false");
+}
+
+function sluitHamburgerMenu() {
+  if (!hamburgerBtn || !mobileMenu) return;
+  hamburgerBtn.classList.remove("open");
+  mobileMenu.classList.remove("open");
+  hamburgerBtn.setAttribute("aria-expanded", "false");
+}
+
+if (langTrigger && langDropdown) {
+  langTrigger.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const wordtOpen = !langDropdown.classList.contains("open");
+    sluitHamburgerMenu();
+    langDropdown.classList.toggle("open", wordtOpen);
+    langTrigger.setAttribute("aria-expanded", String(wordtOpen));
+  });
+}
+
+if (hamburgerBtn && mobileMenu) {
+  hamburgerBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const wordtOpen = !mobileMenu.classList.contains("open");
+    sluitTaalDropdown();
+    hamburgerBtn.classList.toggle("open", wordtOpen);
+    mobileMenu.classList.toggle("open", wordtOpen);
+    hamburgerBtn.setAttribute("aria-expanded", String(wordtOpen));
+  });
+
+  // Sluit het mobiele menu zodra er op een menu-item wordt getikt
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      sluitHamburgerMenu();
+    });
+  });
+}
+
+// Sluit openstaande menu's wanneer je ergens buiten klikt of op Escape drukt
+document.addEventListener("click", (event) => {
+  if (langDropdown && !langDropdown.contains(event.target)) {
+    sluitTaalDropdown();
+  }
+  if (
+    mobileMenu &&
+    hamburgerBtn &&
+    !mobileMenu.contains(event.target) &&
+    !hamburgerBtn.contains(event.target)
+  ) {
+    sluitHamburgerMenu();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    sluitTaalDropdown();
+    sluitHamburgerMenu();
+  }
+});
 
 function stelTaalIn(taalCode) {
   const woorden = vertalingen[taalCode];
@@ -458,11 +530,20 @@ function stelTaalIn(taalCode) {
     }
   });
 
-  // Werk de actieve vlag in het menu bij
-  flagButtons.forEach((btn) => {
-    const isActief = btn.dataset.lang === taalCode;
-    btn.classList.toggle("active", isActief);
-    btn.setAttribute("aria-pressed", String(isActief));
+  // Werk de actieve optie én het vlaggetje op de dropdown-knop bij
+  langOptions.forEach((optie) => {
+    const isActief = optie.dataset.lang === taalCode;
+    optie.classList.toggle("active", isActief);
+
+    if (isActief) {
+      const svgVlag = optie.querySelector("svg");
+      if (svgVlag && currentFlag) {
+        currentFlag.innerHTML = svgVlag.outerHTML;
+      }
+      if (currentLangCode) {
+        currentLangCode.textContent = optie.dataset.code;
+      }
+    }
   });
 
   // Werk de "Speel ik ook!" knoppen bij in de gekozen taal
@@ -477,9 +558,10 @@ function stelTaalIn(taalCode) {
   }
 }
 
-flagButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    stelTaalIn(btn.dataset.lang);
+langOptions.forEach((optie) => {
+  optie.addEventListener("click", () => {
+    stelTaalIn(optie.dataset.lang);
+    sluitTaalDropdown();
   });
 });
 
